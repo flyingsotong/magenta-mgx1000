@@ -1,3 +1,5 @@
+![Magenta MGX1000](docs/hero-og.png)
+
 # Magenta MGX1000
 
 A tiny, silent Windows system-tray bridge that unlocks the **MOZA MGX1000 Instrument Panel** (`VID 0x346E`, `PID 0x1304`) across *any* aircraft in **Microsoft Flight Simulator 2024** (and MSFS 2020) — not just the handful of G1000 aircraft supported by MOZA Cockpit.
