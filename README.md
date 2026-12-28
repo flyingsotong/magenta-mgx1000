@@ -1,4 +1,4 @@
-![Magenta MGX1000](docs/hero-og.jpg)
+![Magenta MGX1000](docs/hero-og.png)
 
 # Magenta MGX1000
 
