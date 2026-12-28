@@ -33,6 +33,17 @@ Optional: Right-click the tray icon → **Start with Windows** to have it run qu
 
 ---
 
+## Coexisting with MOZA Cockpit
+
+You do **not** need to uninstall or close MOZA Cockpit — Magenta MGX1000 is designed to run alongside it cleanly:
+
+- **Shared read-only HID:** Opens the MGX1000 game-controller interface (`MI_02`) with `FILE_SHARE_READ | FILE_SHARE_WRITE` (never exclusively).
+- **Serial & backlighting untouched:** Never touches the MGX1000 USB serial port (`COM4`), so MOZA Cockpit keeps full control of backlighting, firmware updates, and telemetry.
+- **Other MOZA hardware unaffected:** Your AB6 / AB9 FFB stick, throttles, and pedals continue running through MOZA Cockpit normally, and Glassout / DisplayLink handles the MGX1000 screen as usual.
+- **To prevent double-firing inputs:** Keep **Button Forwarding OFF** for the MGX1000 in MOZA Cockpit, and leave the `MOZA MGX1000 Instrument Panel` unbound in MSFS's own Controls menu.
+
+---
+
 ## Included Profiles
 
 Profiles live in `profiles/` beside the executable and inherit from `00-universal.json`:
