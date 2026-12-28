@@ -12,7 +12,7 @@ No MobiFlight required. No main window to clutter your desktop. Your screen pop-
 - **Direct shared USB HID** — reads all 73 buttons, softkeys, concentric encoders, and the 7-way joystick directly without exclusive locking, so MOZA Cockpit can remain open for other devices.
 - **Automatic aircraft detection** — polls `TITLE` and `ATC MODEL` over SimConnect and switches profiles automatically when you load a new aircraft.
 - **Plain JSON profiles with hot-reload** — edit any `.json` file in `profiles/` and it reloads immediately while you fly, no restart needed.
-- **Built-in universal helpers** — COM1/COM2 and NAV1/NAV2 bank toggling (push the COM or NAV knob), universal magnetic heading sync (`HDG` push), altitude sync (`ALT` push), and G1000 PFD/MFD target toggle (long-press `MENU`).
+- **Built-in universal helpers** — COM1/COM2 and NAV1/NAV2 bank toggling (push the COM or NAV knob), universal magnetic heading sync (`HDG` push), altitude sync (`ALT` push), G1000 PFD/MFD target toggle (long-press `MENU`), and an optional zero-focus on-screen mode pill (HUD) that fades in briefly on mode switches.
 - **One-click 15 KB WASM gauge module** — embedded right inside the app for `H:` bezel events (G1000 NXi, G3X Touch, GNS 530). Full 72-line C++ source is included in [`wasm/MagentaBridgeModule.cpp`](wasm/MagentaBridgeModule.cpp).
 
 ---

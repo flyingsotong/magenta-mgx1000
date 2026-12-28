@@ -16,6 +16,8 @@ public sealed class TrayApp : ApplicationContext
     private readonly SimConnectApi _sim;
     private readonly ProfileManager _profiles;
     private readonly SynchronizationContext _ui;
+    private readonly OsdToast _osd;
+    private bool _osdEnabled = true;
 
     private readonly object _pressGate = new();
     private readonly Dictionary<string, CancellationTokenSource> _holdTimers = new(StringComparer.OrdinalIgnoreCase);
@@ -31,6 +33,7 @@ public sealed class TrayApp : ApplicationContext
         _profiles = new ProfileManager(profilesDir);
         _hid = new Mgx1000Hid();
         _sim = new SimConnectApi();
+        _osd = new OsdToast();
 
         _menu = new ContextMenuStrip();
         _tray = new NotifyIcon
@@ -43,6 +46,10 @@ public sealed class TrayApp : ApplicationContext
         _sim.ConnectionChanged += _ => PostRefresh();
         _sim.AircraftChanged += (title, model) => _profiles.OnAircraftChanged(title, model);
         _profiles.StateChanged += PostRefresh;
+        _profiles.StatusFlash += (label, value) =>
+        {
+            if (_osdEnabled) _ui.Post(_ => _osd.Flash(label, value), null);
+        };
 
         _hid.ButtonPressed += OnButtonPressed;
         _hid.ButtonReleased += OnButtonReleased;
@@ -55,6 +62,9 @@ public sealed class TrayApp : ApplicationContext
 
     private void OnButtonPressed(int id, string name)
     {
+        if (_profiles.DebugLogging)
+            Log.Info($"HID PRESS #{id} ({name})");
+
         if (!_profiles.HasLongPress(name))
         {
             _profiles.Execute(name, isLongPress: false, _sim);
@@ -232,6 +242,17 @@ public sealed class TrayApp : ApplicationContext
         };
         _menu.Items.Add(debugLog);
 
+        var osdItem = new ToolStripMenuItem("On-Screen Mode Pill (HUD)")
+        {
+            Checked = _osdEnabled
+        };
+        osdItem.Click += (_, _) =>
+        {
+            _osdEnabled = !_osdEnabled;
+            RefreshTray();
+        };
+        _menu.Items.Add(osdItem);
+
         bool wasmInstalled = ModuleInstaller.IsInstalled();
         var wasmMenu = new ToolStripMenuItem(wasmInstalled
             ? "WASM Gauge Module: Installed"
@@ -310,6 +331,7 @@ public sealed class TrayApp : ApplicationContext
         _hid.Dispose();
         _sim.Dispose();
         _profiles.Dispose();
+        _osd.Dispose();
         _tray.Dispose();
         if (_currentIcon != null)
         {

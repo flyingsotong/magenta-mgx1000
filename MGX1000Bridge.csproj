@@ -11,8 +11,8 @@
     <AssemblyTitle>Magenta MGX1000</AssemblyTitle>
     <Product>Magenta MGX1000</Product>
     <Company>Magenta Debrief</Company>
-    <Version>0.1.0</Version>
-    <FileVersion>0.1.0.0</FileVersion>
+    <Version>0.1.1</Version>
+    <FileVersion>0.1.1.0</FileVersion>
     <Description>Silent background HID-to-SimConnect universal bridge for the MOZA MGX1000 in Microsoft Flight Simulator</Description>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <InvariantGlobalization>false</InvariantGlobalization>

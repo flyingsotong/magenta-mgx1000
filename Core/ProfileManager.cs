@@ -73,6 +73,7 @@ public sealed class ProfileManager : IDisposable
     public IReadOnlyList<ResolvedProfile> Profiles { get { lock (_gate) return _profiles.ToList(); } }
 
     public event Action? StateChanged;
+    public event Action<string, string>? StatusFlash;
 
     public ProfileManager(string profilesDir)
     {
@@ -147,6 +148,7 @@ public sealed class ProfileManager : IDisposable
     {
         ComBank = ComBank == 1 ? 2 : 1;
         Log.Info($"Active COM bank switched to COM{ComBank}");
+        StatusFlash?.Invoke("COM", $"COM {ComBank}");
         StateChanged?.Invoke();
     }
 
@@ -154,6 +156,7 @@ public sealed class ProfileManager : IDisposable
     {
         NavBank = NavBank == 1 ? 2 : 1;
         Log.Info($"Active NAV bank switched to NAV{NavBank}");
+        StatusFlash?.Invoke("NAV", $"NAV {NavBank}");
         StateChanged?.Invoke();
     }
 
@@ -161,6 +164,7 @@ public sealed class ProfileManager : IDisposable
     {
         G1000Unit = G1000Unit == "PFD" ? "MFD" : "PFD";
         Log.Info($"Active G1000 unit switched to {G1000Unit}");
+        StatusFlash?.Invoke("G1000", G1000Unit);
         StateChanged?.Invoke();
     }
 
