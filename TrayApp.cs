@@ -361,22 +361,22 @@ public sealed class TrayApp : ApplicationContext
             g.SmoothingMode = SmoothingMode.AntiAlias;
             g.Clear(Color.Transparent);
 
-            // Dark instrument bezel
-            using var bg = new SolidBrush(Color.FromArgb(20, 22, 26));
+            // Dark instrument bezel with Magenta Debrief accent
+            using var bg = new SolidBrush(Color.FromArgb(11, 12, 15));
             using var border = new Pen(hidOk && simOk
-                ? Color.FromArgb(242, 178, 62)   // Instrument amber: both live
+                ? Color.FromArgb(217, 70, 239)   // Brand magenta: both live
                 : hidOk
-                    ? Color.FromArgb(140, 110, 50) // Dim amber: hardware ready, waiting for sim
+                    ? Color.FromArgb(135, 58, 145) // Dim magenta: hardware ready, waiting for sim
                     : Color.FromArgb(90, 95, 105), 2.5f); // Grey: hardware disconnected
 
             g.FillRoundedRectangle(bg, 2, 2, 28, 28, 6);
             g.DrawRoundedRectangle(border, 2, 2, 28, 28, 6);
 
-            // Inner "M" / G1000 screen indicator
+            // Inner status indicator
             using var accent = new SolidBrush(hidOk && simOk
-                ? Color.FromArgb(242, 178, 62)
+                ? Color.FromArgb(217, 70, 239)
                 : hidOk
-                    ? Color.FromArgb(180, 145, 75)
+                    ? Color.FromArgb(155, 70, 165)
                     : Color.FromArgb(120, 125, 135));
             g.FillEllipse(accent, 11, 11, 10, 10);
         }

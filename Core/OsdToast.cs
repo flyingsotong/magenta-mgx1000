@@ -94,8 +94,8 @@ internal sealed class OsdToast : Form
         g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
 
         var rect = new Rectangle(1, 1, Width - 3, Height - 3);
-        using var bg = new SolidBrush(Color.FromArgb(14, 16, 20));
-        using var border = new Pen(Color.FromArgb(242, 178, 62), 1.75f);
+        using var bg = new SolidBrush(Color.FromArgb(11, 12, 15));
+        using var border = new Pen(Color.FromArgb(217, 70, 239), 1.75f);
         using var path = CreateRoundedPath(rect, 11);
 
         g.FillPath(bg, path);
@@ -104,7 +104,7 @@ internal sealed class OsdToast : Form
         using var labelFont = new Font("Segoe UI", 9.5f, FontStyle.Regular);
         using var valueFont = new Font("Segoe UI Semibold", 11.5f, FontStyle.Bold);
         using var labelBrush = new SolidBrush(Color.FromArgb(170, 176, 188));
-        using var valueBrush = new SolidBrush(Color.FromArgb(242, 178, 62));
+        using var valueBrush = new SolidBrush(Color.FromArgb(217, 70, 239));
 
         var labelSize = g.MeasureString(_label, labelFont);
         var valueSize = g.MeasureString(_value, valueFont);
