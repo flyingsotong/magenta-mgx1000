@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>MagentaMGX1000</AssemblyName>
+    <RootNamespace>Mgx1000Bridge</RootNamespace>
+    <AssemblyTitle>Magenta MGX1000</AssemblyTitle>
+    <Product>Magenta MGX1000</Product>
+    <Company>Magenta Debrief</Company>
+    <Version>0.1.0</Version>
+    <FileVersion>0.1.0.0</FileVersion>
+    <Description>Silent background HID-to-SimConnect universal bridge for the MOZA MGX1000 in Microsoft Flight Simulator</Description>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Modules\MagentaBridgeModule.wasm"
+                      LogicalName="Mgx1000Bridge.Modules.MagentaBridgeModule.wasm" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="profiles\*.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

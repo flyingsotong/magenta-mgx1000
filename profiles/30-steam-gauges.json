@@ -1,0 +1,46 @@
+{
+  "id": "steam",
+  "name": "Steam Gauges (+ GNS 530)",
+  "description": "Steam-gauge GA aircraft (C172 Classic, C152, PA-28, Comanche, Black Square). Universal AP, radios, HDG, ALT, BARO, CRS, switch-panel softkeys, plus GNS 530 on the FMS/nav keys.",
+  "extends": "universal",
+  "priority": 15,
+  "match": [
+    "Classic",
+    "Steam",
+    "Analog",
+    "C152",
+    "Cessna 152",
+    "Skyhawk",
+    "C172",
+    "PA-?28",
+    "Arrow",
+    "Warrior",
+    "Comanche",
+    "DR400",
+    "Duke"
+  ],
+  "exclude": [
+    "G1000",
+    "G3X"
+  ],
+  "bindings": {
+    "DIRECT_TO": "H:AS530_DirectTo_Push",
+    "MENU": "H:AS530_MENU_Push",
+    "FPL": "H:AS530_FPL_Push",
+    "PROC": "H:AS530_PROC_Push",
+    "CLR": "H:AS530_CLR_Push",
+    "ENT": "H:AS530_ENT_Push",
+
+    "FMS_OUTER_DEC": "H:AS530_RightLargeKnob_Left",
+    "FMS_OUTER_INC": "H:AS530_RightLargeKnob_Right",
+    "FMS_INNER_DEC": "H:AS530_RightSmallKnob_Left",
+    "FMS_INNER_INC": "H:AS530_RightSmallKnob_Right",
+    "FMS_PUSH": "H:AS530_RightSmallKnob_Push",
+
+    "RANGE_DEC": "H:AS530_RNG_Dezoom",
+    "RANGE_INC": "H:AS530_RNG_Zoom"
+  },
+  "longPress": {
+    "CLR": "H:AS530_CLR_Push_Long"
+  }
+}

@@ -1,0 +1,121 @@
+# Magenta MGX1000
+
+A tiny, silent Windows system-tray bridge that unlocks the **MOZA MGX1000 Instrument Panel** (`VID 0x346E`, `PID 0x1304`) across *any* aircraft in **Microsoft Flight Simulator 2024** (and MSFS 2020) — not just the handful of G1000 aircraft supported by MOZA Cockpit.
+
+No MobiFlight required. No main window to clutter your desktop. Your screen pop-out stays handled by **Glassout** or native MSFS pop-outs, and **MOZA Cockpit** can stay running in the background for your other MOZA hardware (such as the AB6 FFB stick) and MGX1000 backlighting.
+
+---
+
+## Features
+
+- **Silent system-tray app** — lives in the notification area with a status icon (bright amber when both MGX1000 and MSFS are connected, dim amber when waiting for MSFS, grey when disconnected).
+- **Direct shared USB HID** — reads all 73 buttons, softkeys, concentric encoders, and the 7-way joystick directly without exclusive locking, so MOZA Cockpit can remain open for other devices.
+- **Automatic aircraft detection** — polls `TITLE` and `ATC MODEL` over SimConnect and switches profiles automatically when you load a new aircraft.
+- **Plain JSON profiles with hot-reload** — edit any `.json` file in `profiles/` and it reloads immediately while you fly, no restart needed.
+- **Built-in universal helpers** — COM1/COM2 and NAV1/NAV2 bank toggling (push the COM or NAV knob), universal magnetic heading sync (`HDG` push), altitude sync (`ALT` push), and G1000 PFD/MFD target toggle (long-press `MENU`).
+- **One-click 15 KB WASM gauge module** — embedded right inside the app for `H:` bezel events (G1000 NXi, G3X Touch, GNS 530). Full 72-line C++ source is included in [`wasm/MagentaBridgeModule.cpp`](wasm/MagentaBridgeModule.cpp).
+
+---
+
+## Quick Start
+
+1. **In MOZA Cockpit:** Turn **Button Forwarding OFF** for the MGX1000 so MOZA Cockpit doesn't double-fire inputs alongside Magenta MGX1000. *(You can leave MOZA Cockpit running for other MOZA gear and backlighting.)*
+2. **Download & run:** Unzip the latest release and launch **`MagentaMGX1000.exe`**. *(Windows SmartScreen may show a prompt because the binary is unsigned — click **More info → Run anyway**.)*
+3. **Install the WASM gauge module (optional, recommended for G1000 / G3X / GNS 530):**
+   - Right-click the amber tray icon → **WASM Gauge Module → Install WASM Module**.
+   - If your MSFS Community folder is in a custom location (e.g. Addons Linker), use **Choose MSFS Community Folder...** first.
+   - Restart MSFS once after installing the WASM module. *(Standard SimConnect `K:` events — autopilot, COM/NAV radios, HDG, ALT, BARO, CRS, lights — work even without the WASM module.)*
+
+Optional: Right-click the tray icon → **Start with Windows** to have it run quietly on login.
+
+---
+
+## Included Profiles
+
+Profiles live in `profiles/` beside the executable and inherit from `00-universal.json`:
+
+| File | Profile | Auto-Matches | Highlights |
+|---|---|---|---|
+| `00-universal.json` | **Universal Default** | Fallback for any aircraft | Full AP strip, COM1/2 & NAV1/2 tuning/swap, HDG + Sync, ALT + Sync, BARO, CRS, and 12 bottom softkeys mapped as a GA switch panel (CDI, QNH, Pitot, Lights, Parking Brake, Flaps, Avionics). |
+| `10-g1000.json` | **G1000 NXi** | C172 G1000, DA40/DA62, Bonanza G36, Baron G58, Caravan, Kodiak, SR22 | Full G1000 bezel softkeys, FMS knob, Direct-To/MENU/FPL/PROC/CLR/ENT, RANGE/PAN joystick. Long-press `MENU` toggles PFD ↔ MFD; long-press `CLR` returns to default page. |
+| `20-g3x.json` | **G3X Touch** | JMB VL-3, Aeroprakt Vixxen, Pipistrel Virus, XCub, NXCub, Shock Ultra | Inherits universal AP/radios/HDG/ALT/BARO/switch-panel softkeys; maps RANGE to G3X `Zoom Map`, FMS Outer to `Select Page`, ENT/FMS Push to G3X knob push, plus Direct-To/MENU/Back/NRST. |
+| `30-steam-gauges.json` | **Steam Gauges (+ GNS 530)** | C172 Classic, C152, PA-28, Comanche, DR400, Duke, analog GA | Inherits universal AP/radios/HDG/ALT/BARO/switch-panel softkeys, and maps the right-hand FMS/nav keys and RANGE to GNS 530 (`AS530_*`). |
+
+---
+
+## Writing or Editing Profiles
+
+Each profile is a plain JSON file in `profiles/`. Saving any file hot-reloads immediately.
+
+```json
+{
+  "id": "my-plane",
+  "name": "My Aircraft",
+  "extends": "universal",
+  "priority": 40,
+  "match": ["MyAircraftName"],
+  "exclude": ["G1000"],
+  "bindings": {
+    "SOFTKEY_1": "K:TOGGLE_GPS_DRIVES_NAV1",
+    "RANGE_DEC": "H:AS3X_Touch_1_Knob_Inner_R_DEC",
+    "HDG_PUSH": "INTERNAL:SYNC_HDG"
+  },
+  "longPress": {
+    "CLR": "H:AS1000_{G1000_UNIT}_CLR_Long"
+  }
+}
+```
+
+### Action Syntax
+
+- **`K:<EVENT_NAME>`** or **`K:<EVENT_NAME>:<DATA>`** — Standard SimConnect event (e.g. `K:AP_MASTER`, `K:AP_ALT_VAR_INC:1000`, `K:TOGGLE_FLIGHT_DIRECTOR:1`).
+- **`H:<GAUGE_EVENT>`** — HTML gauge event sent via the embedded `MagentaBridgeModule.wasm` over CommBus channel `magenta.bridge` (e.g. `H:AS1000_PFD_SOFTKEYS_1`, `H:AS3X_Touch_1_Knob_Inner_R_INC`).
+- **`INTERNAL:<COMMAND>`** — Built-in bridge actions:
+  - `INTERNAL:TOGGLE_COM_BANK` — toggles COM1 ↔ COM2 tuning
+  - `INTERNAL:TOGGLE_NAV_BANK` — toggles NAV1 ↔ NAV2 tuning
+  - `INTERNAL:TOGGLE_G1000_UNIT` — toggles G1000 target PFD ↔ MFD
+  - `INTERNAL:SYNC_HDG` — syncs heading bug to live magnetic heading (`HEADING_BUG_SET`)
+  - `INTERNAL:SYNC_ALT` — syncs AP altitude bug to live altitude (nearest 100 ft)
+- **Sequences (`;`)** — Run multiple events in order (e.g. `H:EventA;H:EventB`).
+- **Placeholders:** `{COM_PREFIX}` (`COM` / `COM2`), `{COM_NUM}` (`1` / `2`), `{NAV_PREFIX}` (`NAV1` / `NAV2`), `{NAV_NUM}` (`1` / `2`), `{G1000_UNIT}` (`PFD` / `MFD`).
+
+### MGX1000 Control Names (73 Inputs)
+
+| Group | Control Names |
+|---|---|
+| **Autopilot** | `AP`, `FD`, `HDG`, `ALT`, `NAV`, `VNV`, `APR`, `BC`, `VS`, `NOSE_UP`, `FLC`, `NOSE_DN` |
+| **FMS / Nav Keys** | `DIRECT_TO`, `MENU`, `FPL`, `PROC`, `CLR`, `ENT` |
+| **Softkeys** | `SOFTKEY_1` through `SOFTKEY_12` |
+| **Swap & Volume** | `NAV_SWAP`, `COM_SWAP`, `NAV_VOL_DEC`, `NAV_VOL_INC`, `NAV_VOL_PUSH`, `COM_VOL_DEC`, `COM_VOL_INC`, `COM_VOL_PUSH` |
+| **HDG Knob** | `HDG_DEC`, `HDG_INC`, `HDG_PUSH` |
+| **NAV Knob** | `NAV_MHZ_DEC`, `NAV_MHZ_INC`, `NAV_KHZ_DEC`, `NAV_KHZ_INC`, `NAV_PUSH` |
+| **ALT Knob** | `ALT_1000_DEC`, `ALT_1000_INC`, `ALT_100_DEC`, `ALT_100_INC`, `ALT_PUSH` |
+| **COM Knob** | `COM_MHZ_DEC`, `COM_MHZ_INC`, `COM_KHZ_DEC`, `COM_KHZ_INC`, `COM_PUSH` |
+| **BARO / CRS Knob** | `BARO_DEC`, `BARO_INC`, `CRS_DEC`, `CRS_INC`, `CRS_PUSH` |
+| **FMS Knob** | `FMS_OUTER_DEC`, `FMS_OUTER_INC`, `FMS_INNER_DEC`, `FMS_INNER_INC`, `FMS_PUSH` |
+| **7-Way RANGE / PAN** | `RANGE_DEC`, `RANGE_INC`, `PAN_LEFT`, `PAN_RIGHT`, `PAN_UP`, `PAN_DOWN`, `PAN_PUSH` |
+
+---
+
+## Troubleshooting & Diagnostics
+
+- **Open Log File** from the tray menu (`%LOCALAPPDATA%\MagentaMGX1000\bridge.log`) to see detected aircraft titles, active profile, and SimConnect status.
+- Toggle **Log Button Presses (Debug)** in the tray menu to trace every physical button press and dispatched action in real time.
+- If SimConnect is not auto-detected on a non-standard install, copy `SimConnect.dll` (or `SimConnect_internal.dll` from your MSFS folder) next to `MagentaMGX1000.exe`.
+
+---
+
+## Building from Source
+
+Requires the **.NET 8 SDK** on Windows:
+
+```powershell
+dotnet build -c Release
+dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o dist/MagentaMGX1000
+```
+
+---
+
+## License
+
+MIT — see [LICENSE](LICENSE).

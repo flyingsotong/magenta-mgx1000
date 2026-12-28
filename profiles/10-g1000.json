@@ -1,0 +1,67 @@
+{
+  "id": "g1000",
+  "name": "G1000 NXi",
+  "description": "Full Garmin G1000 NXi bezel profile (C172 G1000, DA40/DA62, Bonanza G36, Baron G58, Caravan, Kodiak, SR22). Long-press MENU toggles PFD/MFD target.",
+  "extends": "universal",
+  "priority": 20,
+  "match": [
+    "G1000",
+    "C172SP",
+    "Skyhawk.*G1000",
+    "Cessna 172.*G1000",
+    "DA40",
+    "DA62",
+    "Bonanza G36",
+    "Baron G58",
+    "208B",
+    "Caravan",
+    "Kodiak",
+    "SR22"
+  ],
+  "exclude": [
+    "Classic",
+    "Steam",
+    "Analog"
+  ],
+  "bindings": {
+    "CRS_PUSH": "H:AS1000_{G1000_UNIT}_CRS_PUSH",
+
+    "DIRECT_TO": "H:AS1000_{G1000_UNIT}_DIRECTTO",
+    "MENU": "H:AS1000_{G1000_UNIT}_MENU_Push",
+    "FPL": "H:AS1000_{G1000_UNIT}_FPL_Push",
+    "PROC": "H:AS1000_{G1000_UNIT}_PROC_Push",
+    "CLR": "H:AS1000_{G1000_UNIT}_CLR",
+    "ENT": "H:AS1000_{G1000_UNIT}_ENT_Push",
+
+    "FMS_OUTER_DEC": "H:AS1000_{G1000_UNIT}_FMS_Lower_DEC",
+    "FMS_OUTER_INC": "H:AS1000_{G1000_UNIT}_FMS_Lower_INC",
+    "FMS_INNER_DEC": "H:AS1000_{G1000_UNIT}_FMS_Upper_DEC",
+    "FMS_INNER_INC": "H:AS1000_{G1000_UNIT}_FMS_Upper_INC",
+    "FMS_PUSH": "H:AS1000_{G1000_UNIT}_FMS_Upper_PUSH",
+
+    "RANGE_DEC": "H:AS1000_{G1000_UNIT}_RANGE_DEC",
+    "RANGE_INC": "H:AS1000_{G1000_UNIT}_RANGE_INC",
+    "PAN_LEFT": "H:AS1000_{G1000_UNIT}_JOYSTICK_LEFT",
+    "PAN_RIGHT": "H:AS1000_{G1000_UNIT}_JOYSTICK_RIGHT",
+    "PAN_UP": "H:AS1000_{G1000_UNIT}_JOYSTICK_UP",
+    "PAN_DOWN": "H:AS1000_{G1000_UNIT}_JOYSTICK_DOWN",
+    "PAN_PUSH": "H:AS1000_{G1000_UNIT}_JOYSTICK_PUSH",
+
+    "SOFTKEY_1": "H:AS1000_{G1000_UNIT}_SOFTKEYS_1",
+    "SOFTKEY_2": "H:AS1000_{G1000_UNIT}_SOFTKEYS_2",
+    "SOFTKEY_3": "H:AS1000_{G1000_UNIT}_SOFTKEYS_3",
+    "SOFTKEY_4": "H:AS1000_{G1000_UNIT}_SOFTKEYS_4",
+    "SOFTKEY_5": "H:AS1000_{G1000_UNIT}_SOFTKEYS_5",
+    "SOFTKEY_6": "H:AS1000_{G1000_UNIT}_SOFTKEYS_6",
+    "SOFTKEY_7": "H:AS1000_{G1000_UNIT}_SOFTKEYS_7",
+    "SOFTKEY_8": "H:AS1000_{G1000_UNIT}_SOFTKEYS_8",
+    "SOFTKEY_9": "H:AS1000_{G1000_UNIT}_SOFTKEYS_9",
+    "SOFTKEY_10": "H:AS1000_{G1000_UNIT}_SOFTKEYS_10",
+    "SOFTKEY_11": "H:AS1000_{G1000_UNIT}_SOFTKEYS_11",
+    "SOFTKEY_12": "H:AS1000_{G1000_UNIT}_SOFTKEYS_12"
+  },
+  "longPress": {
+    "CLR": "H:AS1000_{G1000_UNIT}_CLR_Long",
+    "MENU": "INTERNAL:TOGGLE_G1000_UNIT"
+  }
+}
