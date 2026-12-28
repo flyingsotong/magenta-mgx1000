@@ -132,6 +132,12 @@ dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=
 
 ---
 
+## Feedback & Contact
+
+Have feedback, a bug report, or a profile request for another aircraft? Open an [issue on GitHub](https://github.com/flyingsotong/magenta-mgx1000/issues) or email me directly at **alan@magentadebrief.com**.
+
+---
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
