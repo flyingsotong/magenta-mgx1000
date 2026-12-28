@@ -10,13 +10,15 @@ No MobiFlight required. No main window to clutter your desktop. Your screen pop-
 
 ## Features
 
-- **Press-and-hold `MENU` for instant PFD ↔ MFD switching (G1000)** — something even MOZA Cockpit doesn't offer. Hold `MENU` (~0.7 s) on a single MGX1000 bezel to flip all softkeys, FMS knobs, nav buttons, and RANGE/PAN between **PFD** and **MFD** while shared aircraft controls (AP, COM/NAV, HDG, ALT, BARO) keep working uninterrupted. A tiny, zero-focus dark/amber HUD pill flashes `G1000  PFD` or `G1000  MFD` for ~1.4 s without stealing focus from MSFS — and because a real G1000 has no long-press on `MENU`, it never conflicts with real-world avionics muscle memory.
-- **Silent system-tray app** — lives in the notification area with a status icon (bright amber when both MGX1000 and MSFS are connected, dim amber when waiting for MSFS, grey when disconnected).
+- **Press-and-hold `MENU` for instant PFD ↔ MFD switching (G1000)** — something even MOZA Cockpit doesn't offer. Hold `MENU` (~0.7 s) on a single MGX1000 bezel to flip all softkeys, FMS knobs, nav buttons, and RANGE/PAN between **PFD** and **MFD** while shared aircraft controls (AP, COM/NAV, HDG, ALT, BARO) keep working uninterrupted. A tiny, zero-focus dark/magenta HUD pill flashes `G1000  PFD` or `G1000  MFD` for ~1.4 s without stealing focus from MSFS — and because a real G1000 has no long-press on `MENU`, it never conflicts with real-world avionics muscle memory.
+- **Silent system-tray app** — lives in the notification area with a status icon (bright magenta when both MGX1000 and MSFS are connected, dim magenta when waiting for MSFS, grey when disconnected).
 - **Direct shared USB HID** — reads all 73 buttons, softkeys, concentric encoders, and the 7-way joystick directly without exclusive locking, so MOZA Cockpit can remain open for other devices.
 - **Automatic aircraft detection** — polls `TITLE` and `ATC MODEL` over SimConnect and switches profiles automatically when you load a new aircraft.
 - **Plain JSON profiles with hot-reload** — edit any `.json` file in `profiles/` and it reloads immediately while you fly, no restart needed.
 - **Built-in universal helpers** — COM1/COM2 and NAV1/NAV2 bank toggling (native cyan-box sync on G1000 NXi, bank toggle on universal/G3X/steam), universal magnetic heading sync (`HDG` push), altitude sync (`ALT` push), and an optional zero-focus HUD mode pill.
 - **One-click 15 KB WASM gauge module** — embedded right inside the app for `H:` bezel events (G1000 NXi, G3X Touch, GNS 530). Full 72-line C++ source is included in [`wasm/MagentaBridgeModule.cpp`](wasm/MagentaBridgeModule.cpp).
+
+![Magenta MGX1000 System Tray and HUD Pill](docs/tray-preview.png)
 
 ---
 
@@ -25,7 +27,7 @@ No MobiFlight required. No main window to clutter your desktop. Your screen pop-
 1. **In MOZA Cockpit:** Turn **Button Forwarding OFF** for the MGX1000 so MOZA Cockpit doesn't double-fire inputs alongside Magenta MGX1000. *(You can leave MOZA Cockpit running for other MOZA gear and backlighting.)*
 2. **Download & run:** Unzip the latest release and launch **`MagentaMGX1000.exe`**. *(Windows SmartScreen may show a prompt because the binary is unsigned — click **More info → Run anyway**.)*
 3. **Install the WASM gauge module (optional, recommended for G1000 / G3X / GNS 530):**
-   - Right-click the amber tray icon → **WASM Gauge Module → Install WASM Module**.
+   - Right-click the magenta tray icon → **WASM Gauge Module → Install WASM Module**.
    - If your MSFS Community folder is in a custom location (e.g. Addons Linker), use **Choose MSFS Community Folder...** first.
    - Restart MSFS once after installing the WASM module. *(Standard SimConnect `K:` events — autopilot, COM/NAV radios, HDG, ALT, BARO, CRS, lights — work even without the WASM module.)*
 
