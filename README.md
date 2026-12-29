@@ -126,17 +126,17 @@ dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=
 
 ## Feedback
 
-For feedback, a bug report or a profile request for another aircraft, open an [issue on GitHub](https://github.com/flyingsotong/magenta-mgx1000/issues) or email [alan@magentadebrief.com](mailto:alan@magentadebrief.com).
+If something breaks, or you wish it worked another way, tell me. The [feedback form](https://magentadebrief.com/feedback/?app=mgx1000) comes straight to my inbox. You can also [open an issue](https://github.com/flyingsotong/magenta-mgx1000/issues), ask for a profile for your aircraft, or email [alan@magentadebrief.com](mailto:alan@magentadebrief.com).
 
 ## Supporting this
 
-Magenta MGX1000 is free and it stays free. If it got your panel working in the aircraft you fly, there is a tip jar at [magentadebrief.com/donate](https://magentadebrief.com/donate/): one-off card payments, no subscription, and nothing here is ever gated behind a payment.
+I don’t charge for this app. If it saved you some time at the sim, you can leave a tip at [magentadebrief.com/donate](https://magentadebrief.com/donate/). It’s one-off, there’s no account, and the app works the same whether you do or not.
 
 ## About
 
-I’m Alan Soon, a recreational pilot and the founder and editor of [Magenta Debrief](https://magentadebrief.com/about/), an independent publication for recreational aviation in Asia-Pacific. I bought the MGX1000 for my own sim and built this app so it would work in the aircraft I fly.
+I’m Alan Soon. I’m a recreational pilot and I run [Magenta Debrief](https://magentadebrief.com/about/), where I write about learning to fly in Asia-Pacific and the sim gear I test. I bought the MGX1000 for my own sim and wrote this app so it would work in the aircraft I fly.
 
-Magenta Debrief covers training pathways, flight schools and sim hardware. It is not a flight school or an aircraft dealer, and it takes no sponsored editorial. The other free tools are on the [Magenta tools page](https://magentadebrief.com/tools/).
+Magenta isn’t a flight school or an aircraft shop, and reviews aren’t sponsored. There are more free tools on the [Magenta tools page](https://magentadebrief.com/tools/).
 
 ## License
 
@@ -153,4 +153,4 @@ MIT — see [LICENSE](LICENSE). Not affiliated with or endorsed by MOZA. Magenta
   </a>
 </p>
 
-The Magenta Debrief name and logo are trademarks of Magenta Debrief and are not covered by the MIT license.
+The Magenta Debrief name and logo are trademarks of Magenta Debrief and are not covered by the project’s license.
