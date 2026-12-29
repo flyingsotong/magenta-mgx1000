@@ -133,11 +133,13 @@ public sealed class TrayApp : ApplicationContext
         bool simOk = _sim.Connected;
 
         // Tray tooltip (max 63 chars in WinForms NotifyIcon)
-        string hwText = hidOk ? "Magenta MGX1000" : "Magenta MGX1000 (no panel)";
+        bool isG1000 = active.Id.Contains("g1000", StringComparison.OrdinalIgnoreCase);
+        string profileLabel = isG1000 ? $"{active.Name} ({_profiles.G1000Unit})" : active.Name;
+        string hwText = hidOk ? "MGX1000" : "MGX1000 (no panel)";
         string simText = simOk
             ? (string.IsNullOrWhiteSpace(_sim.AircraftTitle) ? "MSFS" : _sim.AircraftTitle)
             : "Waiting for MSFS";
-        string tip = $"{hwText} | {active.Name} | {simText}";
+        string tip = $"{hwText} | {profileLabel} | {simText}";
         if (tip.Length > 63) tip = tip.Substring(0, 60) + "...";
         _tray.Text = tip;
 

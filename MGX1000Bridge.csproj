@@ -6,13 +6,13 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWindowsForms>true</UseWindowsForms>
-    <AssemblyName>MagentaMGX1000</AssemblyName>
+    <AssemblyName>MagentaBridge-MGX1000</AssemblyName>
     <RootNamespace>Mgx1000Bridge</RootNamespace>
-    <AssemblyTitle>Magenta MGX1000</AssemblyTitle>
-    <Product>Magenta MGX1000</Product>
+    <AssemblyTitle>Magenta Bridge for MOZA MGX1000</AssemblyTitle>
+    <Product>Magenta Bridge for MOZA MGX1000</Product>
     <Company>Magenta Debrief</Company>
-    <Version>0.1.2</Version>
-    <FileVersion>0.1.2.0</FileVersion>
+    <Version>0.1.3</Version>
+    <FileVersion>0.1.3.0</FileVersion>
     <Description>Silent background HID-to-SimConnect universal bridge for the MOZA MGX1000 in Microsoft Flight Simulator</Description>
     <ApplicationIcon>assets\magenta-bridge.ico</ApplicationIcon>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
