@@ -1,0 +1,50 @@
+{
+  "id": "g3x-classic",
+  "name": "G3X Classic (Pipistrel Virus)",
+  "description": "Legacy non-touch Garmin G3X (GDU 370/375) profile for the Pipistrel Virus SW 121. Drives MFD (AS3X_2) map range, Direct-To, MENU, FPL, NRST, CLR, ENT, FMS knob, and pan joystick, plus PFD/MFD softkeys.",
+  "extends": "universal",
+  "priority": 35,
+  "match": [
+    "Pipistrel",
+    "Virus"
+  ],
+  "bindings": {
+    "AP": "K:AP_MASTER",
+    "FD": "K:TOGGLE_FLIGHT_DIRECTOR",
+    "HDG": "K:AP_HDG_HOLD",
+    "ALT": "K:AP_ALT_HOLD",
+    "VS": "K:AP_VS_HOLD",
+
+    "DIRECT_TO": "H:AS3X_2_DIRECTTO",
+    "MENU": "H:AS3X_2_MENU_Push",
+    "FPL": "H:AS3X_2_FPL_Push",
+    "PROC": "H:AS3X_2_NRST_Push",
+    "CLR": "H:AS3X_2_CLR_Push",
+    "ENT": "H:AS3X_2_ENT_Push",
+
+    "FMS_OUTER_DEC": "H:AS3X_2_TURN_DEC",
+    "FMS_OUTER_INC": "H:AS3X_2_TURN_INC",
+    "FMS_INNER_DEC": "H:AS3X_2_TURN_DEC",
+    "FMS_INNER_INC": "H:AS3X_2_TURN_INC",
+    "FMS_PUSH": "H:AS3X_2_JOYSTICK_PUSH",
+
+    "RANGE_DEC": "H:AS3X_2_RNG_Zoom",
+    "RANGE_INC": "H:AS3X_2_RNG_Dezoom",
+    "PAN_LEFT": "H:AS3X_2_JOYSTICK_LEFT",
+    "PAN_RIGHT": "H:AS3X_2_JOYSTICK_RIGHT",
+    "PAN_UP": "H:AS3X_2_JOYSTICK_UP",
+    "PAN_DOWN": "H:AS3X_2_JOYSTICK_DOWN",
+    "PAN_PUSH": "H:AS3X_2_JOYSTICK_PUSH",
+
+    "SOFTKEY_1": "H:AS3X_1_SOFTKEYS_1",
+    "SOFTKEY_2": "H:AS3X_1_SOFTKEYS_2",
+    "SOFTKEY_3": "H:AS3X_1_SOFTKEYS_3",
+    "SOFTKEY_4": "H:AS3X_1_SOFTKEYS_4",
+    "SOFTKEY_5": "H:AS3X_1_SOFTKEYS_5",
+    "SOFTKEY_6": "H:AS3X_2_SOFTKEYS_1",
+    "SOFTKEY_7": "H:AS3X_2_SOFTKEYS_2",
+    "SOFTKEY_8": "H:AS3X_2_SOFTKEYS_3",
+    "SOFTKEY_9": "H:AS3X_2_SOFTKEYS_4",
+    "SOFTKEY_10": "H:AS3X_2_SOFTKEYS_5"
+  }
+}
