@@ -54,7 +54,8 @@ Profiles live in `profiles/` beside the executable and inherit from `00-universa
 | --- | --- | --- | --- |
 | `00-universal.json` | **Universal Default** | Fallback for any aircraft | Full AP strip, COM1/2 & NAV1/2 tuning/swap, HDG + Sync, ALT + Sync, BARO, CRS, and 12 bottom softkeys mapped as a GA switch panel (CDI, QNH, Pitot, Lights, Parking Brake, Flaps, Avionics). |
 | `10-g1000.json` | **G1000 NXi** | C172 G1000, DA40/DA62, Bonanza G36, Baron G58, Caravan, Kodiak, SR22 | Full G1000 bezel softkeys, FMS knob, Direct-To/MENU/FPL/PROC/CLR/ENT, RANGE/PAN joystick. Long-press `MENU` toggles PFD ↔ MFD; long-press `CLR` returns to default page. |
-| `20-g3x.json` | **G3X Touch** | JMB VL-3, Aeroprakt Vixxen, Pipistrel Virus, XCub, NXCub, Shock Ultra | Inherits universal AP/radios/HDG/ALT/BARO/switch-panel softkeys; maps RANGE to G3X `Zoom Map`, FMS Outer to `Select Page`, ENT/FMS Push to G3X knob push, plus Direct-To/MENU/Back/NRST. |
+| `20-g3x.json` | **G3X Touch** | JMB VL-3, Aeroprakt Vixxen, Sting S4, XCub, NXCub, Shock Ultra | Inherits universal AP/radios/HDG/ALT/BARO/switch-panel softkeys; maps RANGE to G3X `Zoom Map`, FMS Outer to `Select Page`, ENT/FMS Push to G3X knob push, plus Direct-To/MENU/Back/NRST. |
+| `25-g3x-classic.json` | **G3X Classic (GDU 370)** | Pipistrel Virus SW 121 | Maps legacy non-touch G3X MFD range zoom, Direct-To, MENU, FPL, NRST, CLR, ENT, FMS knob, pan joystick, PFD/MFD softkeys 1–10, and GMC 305 autopilot. |
 | `30-steam-gauges.json` | **Steam Gauges (+ GNS 530)** | C172 Classic, C152, PA-28, Comanche, DR400, Duke, analog GA | Inherits universal AP/radios/HDG/ALT/BARO/switch-panel softkeys, and maps the right-hand FMS/nav keys and RANGE to GNS 530 (`AS530_*`). |
 
 ## Writing or editing profiles

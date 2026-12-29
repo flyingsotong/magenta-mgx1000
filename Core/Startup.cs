@@ -32,6 +32,7 @@ public static class Startup
             if (key == null) return false;
             if (enabled) key.SetValue(ValueName, Command);
             else key.DeleteValue(ValueName, throwOnMissingValue: false);
+            key.DeleteValue("MGX1000Bridge", throwOnMissingValue: false);
             return true;
         }
         catch (Exception ex)
