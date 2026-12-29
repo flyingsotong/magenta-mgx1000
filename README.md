@@ -6,7 +6,7 @@ A system-tray app for the **MOZA MGX1000 Instrument Panel** (`VID 0x346E`, `PID 
 
 It needs no MobiFlight and has no main window. Glassout or native MSFS pop-outs keep handling the screen, and MOZA Cockpit can stay running for your other MOZA hardware (such as the AB6 FFB stick) and the panel backlighting. It sends no telemetry, and the log stays on your PC at `%LOCALAPPDATA%\MagentaMGX1000\bridge.log`.
 
-[Download the latest release](https://github.com/flyingsotong/magenta-mgx1000/releases/latest) · [Tip jar](https://magentadebrief.com/donate/)
+[Download the latest release](https://github.com/flyingsotong/magenta-mgx1000/releases/latest) · [Flightsim.to](https://flightsim.to/addon/123729/magenta-mgx1000) · [Tip jar](https://magentadebrief.com/donate/)
 
 Windows 10/11, self-contained, no installer and no .NET runtime required.
 
@@ -136,7 +136,7 @@ I don’t charge for this app. If it saved you some time at the sim, you can lea
 
 I’m Alan Soon. I’m a recreational pilot and I run [Magenta Debrief](https://magentadebrief.com/about/), where I write about learning to fly in Asia-Pacific and the sim gear I test. I bought the MGX1000 for my own sim and wrote this app so it would work in the aircraft I fly.
 
-Magenta isn’t a flight school or an aircraft shop, and reviews aren’t sponsored. There are more free tools on the [Magenta tools page](https://magentadebrief.com/tools/).
+Magenta isn’t a flight school or an aircraft shop, and reviews aren’t sponsored. There are more free tools on the [Magenta tools page](https://magentadebrief.com/tools/) and on [Flightsim.to](https://flightsim.to/profile/magentadebrief).
 
 ## License
 
